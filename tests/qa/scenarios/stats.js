@@ -13,12 +13,11 @@ async function go() {
   try {
     await setUp(db)
 
-    await SyncSource.query().insertGraphAndFetch(syncSourceDataSet1)
+    return await SyncSource.query().insertGraphAndFetch(syncSourceDataSet1)
   } catch (error) {
     db.destroy()
     throw error
   }
-  console.log('Done setting up scenario')
 }
 
 module.exports = go
