@@ -4,14 +4,12 @@ const _ = require('lodash')
 const testMoment = moment.utc('2021-03-20T12:00:00Z')
 const testDateTime = testMoment.toDate()
 
-let id = 1
-
 function makeSyncBatch() {
   return {
     name: 'aborTrestle',
     batch_id: '2021-02-17-T-06-24-07-623Z',
     result: 'error',
-    error: 'bad thing happened',
+    error: 'bad sync happened',
     resources: [{
       name: 'Member',
       is_done: true,
@@ -59,6 +57,5 @@ function makeSet2() {
 }
 
 module.exports = {
-  syncSourceDataSet1: makeSet1(),
   syncSourceDataSet2: makeSet2(),
 }
