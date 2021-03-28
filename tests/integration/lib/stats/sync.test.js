@@ -49,7 +49,15 @@ describe('stats/sync', () => {
   })
 
   beforeEach(async () => {
-    for (const name of ['sync_sources', 'sync_resources', 'sync_destinations']) {
+    const tableNames = [
+      'sync_sources',
+      'sync_resources',
+      'sync_destinations',
+      'purge_sources',
+      'purge_resources',
+      'purge_destinations',
+    ]
+    for (const name of tableNames) {
       await db.schema.dropTableIfExists(makeTableName(name))
     }
     await setUp(db)
